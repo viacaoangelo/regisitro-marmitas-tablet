@@ -1463,6 +1463,25 @@ body {
     padding-top: 8px;
 }
 
+/* RESTAURANTES FORA DO HORÁRIO */
+
+.botao-restaurante:disabled {
+    opacity: 0.45;
+    filter: grayscale(100%);
+    cursor: not-allowed;
+}
+
+.botao-restaurante.fora-horario {
+    position: relative;
+}
+
+.aviso-horario {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #555;
+}
 
 
 /* ==========================================================

@@ -12,6 +12,16 @@ const restaurantes = [
     { id: 4, chave: "jacomite_burguer", nome: "Jacomite" }
 ];
 
+// CONFIGURAÇÃO DOS HORÁRIOS DE FUNCIONAMENTO
+// Formato: "HH:MM"
+
+const horariosRestaurantes = {
+    1: { abertura: "09:00", fechamento: "11:00" }, // Chalé Colonia
+    2: { abertura: "16:00", fechamento: "20:00" }, // Gottardis
+    3: { abertura: "18:00", fechamento: "20:00" }, // Pizzarelli
+    4: { abertura: "18:00", fechamento: "20:00" }  // Jacomite
+};
+
 // CONFIGURAÇÃO DA API
 const API_URL = "https://script.google.com/macros/s/AKfycbyDAffol1TV2rcXamYQVIGlev6rj18xjMfMfkiJQfcMzkrFphK17nNfed_0h7Z2rP2VHQ/exec";
 
@@ -36,9 +46,63 @@ const botaoVoltar = document.getElementById("botaoVoltar");
 const botoesRestaurantes =
     telaRestaurantes.querySelectorAll(".botao-restaurante");
 
+
+    // CONTROLE DE DISPONIBILIDADE DOS RESTAURANTES
+
+function atualizarDisponibilidade() {
+
+    const agora = new Date();
+    const horarioAtual = agora.getHours() * 60 + agora.getMinutes();
+
+    botoesRestaurantes.forEach(botao => {
+
+        const id = Number(botao.dataset.restaurante);
+        const horario = horariosRestaurantes[id];
+
+        if (!horario) return;
+
+        const [horaAbertura, minutoAbertura] =
+            horario.abertura.split(":").map(Number);
+
+        const [horaFechamento, minutoFechamento] =
+            horario.fechamento.split(":").map(Number);
+
+        const inicio = horaAbertura * 60 + minutoAbertura;
+        const fim = horaFechamento * 60 + minutoFechamento;
+
+        const disponivel =
+            horarioAtual >= inicio && horarioAtual < fim;
+
+        botao.disabled = !disponivel;
+
+        botao.classList.toggle("fora-horario", !disponivel);
+
+        let aviso = botao.querySelector(".aviso-horario");
+
+        if (!aviso) {
+            aviso = document.createElement("span");
+            aviso.className = "aviso-horario";
+            botao.appendChild(aviso);
+        }
+
+        aviso.textContent = disponivel
+            ? "Disponível agora"
+            : `Disponível das ${horario.abertura} às ${horario.fechamento}`;
+
+    });
+}
+
 // 4. SELECIONAR RESTAURANTE
 
 function selecionarRestaurante(id) {
+
+    const botaoSelecionado = [...botoesRestaurantes].find(
+    botao => Number(botao.dataset.restaurante) === id
+);
+
+if (!botaoSelecionado || botaoSelecionado.disabled) {
+    return;
+}
 
     const restaurante = restaurantes.find(item => item.id === id);
 
@@ -231,5 +295,10 @@ function comunicarAPI(acao, tag) {
 // 10. INICIALIZAÇÃO
 
 voltarParaSelecao();
+
+atualizarDisponibilidade();
+
+// Atualiza a disponibilidade a cada 30 segundos
+setInterval(atualizarDisponibilidade, 30000);
 
 console.log("Controle de Marmitas Tablet iniciado.");
