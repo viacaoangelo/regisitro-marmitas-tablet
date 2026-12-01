@@ -70,8 +70,6 @@ function selecionarRestaurante(id) {
     campoNFC.value = "";
     tagRecebida = "";
 
-    setTimeout(() => campoNFC.focus(), 100);
-
     console.log("Restaurante escolhido:", restaurante);
 }
 

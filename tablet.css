@@ -1357,6 +1357,115 @@ body {
 
 
 /* ==========================================================
+   26. AJUSTE DA TELA DE LEITURA PARA TABLETS
+
+   Objetivo:
+   Manter a identificação do restaurante, o NFC e as
+   mensagens visíveis sem precisar rolar a tela.
+   ========================================================== */
+
+.container.modo-leitura {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 12px 25px;
+}
+
+/* Compacta o cabeçalho durante a leitura */
+.container.modo-leitura .cabecalho {
+    margin-bottom: 10px;
+}
+
+/* Reduz o espaço da logo da empresa */
+.container.modo-leitura .logo-empresa {
+    min-height: 45px;
+    margin-bottom: 4px;
+}
+
+.container.modo-leitura .logo-empresa img {
+    max-height: 48px;
+}
+
+/* Reduz o título principal */
+.container.modo-leitura .cabecalho h1 {
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+/* Reduz o subtítulo */
+.container.modo-leitura .subtitulo {
+    font-size: 14px;
+}
+
+/* Organiza a área de leitura */
+.container.modo-leitura .area-leitura {
+    flex: 1;
+    padding: 8px;
+    justify-content: center;
+}
+
+/* Reduz o botão de voltar */
+.container.modo-leitura .botao-voltar {
+    min-height: 48px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    transform: translateY(-50px);
+}
+
+/* Reduz o círculo NFC */
+.container.modo-leitura .icone-nfc {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 12px;
+}
+
+/* Reduz o texto NFC */
+.container.modo-leitura .icone-nfc span {
+    font-size: 27px;
+}
+
+/* Compacta a identificação do restaurante */
+.container.modo-leitura .identificacao-restaurante {
+    margin: 8px auto;
+}
+
+/* Ajusta a identificação textual */
+.container.modo-leitura .identificacao-restaurante p {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+/* Reduz a logo do restaurante selecionado */
+.container.modo-leitura .identificacao-restaurante img {
+    width: 150px;
+    height: 85px;
+    margin: 5px auto 8px;
+}
+
+/* Ajusta o nome do restaurante */
+.container.modo-leitura .identificacao-restaurante h2 {
+    font-size: 25px;
+}
+
+/* Aproxima a mensagem da área de leitura */
+.container.modo-leitura .area-mensagem {
+    margin-top: 5px;
+    padding: 8px;
+}
+
+/* Ajusta o tamanho da mensagem */
+.container.modo-leitura .area-mensagem p {
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+/* Compacta o rodapé */
+.container.modo-leitura .rodape {
+    padding-top: 8px;
+}
+
+
+
+/* ==========================================================
    FIM DO ARQUIVO TABLET.CSS
 
    RESUMO DAS RESPONSABILIDADES:
