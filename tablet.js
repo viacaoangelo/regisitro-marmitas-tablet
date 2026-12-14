@@ -18,7 +18,7 @@ const restaurantes = [
 const horariosRestaurantes = {
     1: { abertura: "08:00", fechamento: "10:00" }, // Chalé Colonia
     2: { abertura: "15:00", fechamento: "20:00" }, // Gottardis
-    3: { abertura: "15:00", fechamento: "20:00" }, // Pizzarelli
+    3: { abertura: "15:00", fechamento: "23:00" }, // Pizzarelli
     4: { abertura: "17:00", fechamento: "23:00" }  // Jacomite
 };
 
